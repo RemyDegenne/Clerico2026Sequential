@@ -79,12 +79,19 @@ the trace inner product.
 
 ### Chapter `examples.tex` (area C)
 
-| Label | Result | Lean |
-|---|---|---|
-| `ex:ball` | bounded multivariate mean | `example_bounded_mean` |
-| `ex:median` | median | `example_median` |
-| `ex:covariance` | zero mean under a covariance bound | `example_covariance` |
-| `ex:axial` | axial concentration, Appendix A | `example_axial` |
+| Label | Result | Lean | Route |
+|---|---|---|---|
+| `ex:ball` | bounded multivariate mean | `example_bounded_mean` | support function attained at `ε λ / ‖λ‖` |
+| `ex:median` | median | `example_median` | at `(1/2, 1/4)` when `b = 0`, at `(1/4, 1/2)` when `a = 0` |
+| `ex:covariance` | zero mean under a covariance bound | `example_covariance` | at `(0, I)` |
+| `ex:axial` | axial concentration, Appendix A | `example_axial` | at `∑ w_k b_k b_kᵀ`, with `b` the eigenvectors |
+
+The maximal bets of all four come from `lem:attained-support` and `lem:attained-maximal`
+(`ForLMLExplore/EValues/MeanNull/AttainedSupport.lean`, R22 of `PAPER_ROADMAP.md`): a bet is maximal
+when its support function is attained at a mean whose laws charge the effective domain. For the axial
+example this replaces the uniform law on the sphere in Appendix A by finitely supported laws, one for
+each point to charge. The linear algebra of `x xᵀ` that the last two examples share
+(`def:outer-sq`, `lem:outer-sq-psd`, `lem:outer-sq-spectral`) is in `Cle2026b/OuterSquare.lean`.
 
 ## Part II
 

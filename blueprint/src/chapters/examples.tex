@@ -4,55 +4,169 @@
 This chapter follows \cite[\S 6, Appendix A]{Cle26b}. In each example the effective domain is the
 whole space.
 
+\section{Maximal bets with an attained support function}
+
+In each example a maximal bet has a support function attained at a mean whose laws charge every
+point. The paper uses the uniform law on the sphere for the axial example; finitely supported laws
+are enough, one for each point to charge.
+
+\begin{lemma}
+\label{lem:attained-support}
+\lean{ProbabilityTheory.meanSupport_eq_inner}
+\leanok
+If $y \in S \cap \operatorname{conv} \Phi(\cX)$ and $\ip{\lambda}{z} \le \ip{\lambda}{y}$ for every
+$z \in S$, then $\sP(\lambda) = \ip{\lambda}{y}$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$y$ is the mean of a finitely supported law, so it is in $\aff \Phi(\XP)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:attained-maximal}
+\lean{ProbabilityTheory.mem_maximalBets_of_meanSupport_eq_inner}
+\leanok
+\uses{def:maximal-bets}
+Let $\lambda \in \LP$ and $y \in S$ with $\sP(\lambda) = \ip{\lambda}{y}$. If every point of $\XP$ is
+charged by some law of mean $y$, then $\lambda$ is a maximal bet.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:exact-maximal}
+A law $\mu$ of mean $y$ is in $\HP$ and
+$\int e_\lambda \, d\mu = 1 + \ip{\lambda}{y} - \sP(\lambda) = 1$, so
+Lemma~\ref{lem:exact-maximal} applies.
+\end{proof}
+
+\section{Bounded multivariate mean and median}
+
 \begin{proposition}
 \label{ex:ball}
 \lean{Clerico2026Sequential.example_bounded_mean}
 \leanok
+\uses{def:maximal-bets}
 Bounded multivariate mean: $\sP(\lambda) = \varepsilon \|\lambda\|$,
 $\LP$ the ball of radius $1/(1+\varepsilon)$, and $\LP^{\max} = \LP$ \cite[\S 6]{Cle26b}.
 \end{proposition}
 
 \begin{proof}
-\cite[\S 6]{Cle26b}: $e_\eta \ge e_\lambda$ gives $\|\eta - \lambda\| \le \varepsilon \|\eta - \lambda\|$.
+\leanok
+\uses{lem:attained-support, lem:attained-maximal}
+The support function is attained at $y = \varepsilon \lambda / \|\lambda\|$. As $\varepsilon < 1$, the
+segment from any $x$ of the unit ball to $y$ can be extended beyond $y$ in the ball, so $x$ is charged
+by a law of mean $y$.
 \end{proof}
 
 \begin{proposition}
 \label{ex:median}
 \lean{Clerico2026Sequential.example_median}
 \leanok
+\uses{def:maximal-bets}
 Median: $\LP = \{a, b \ge 0, a + b \le 2\}$ and $\LP^{\max} = \{\min(a, b) = 0\}$
 \cite[\S 6]{Cle26b}.
 \end{proposition}
 
 \begin{proof}
-\cite[\S 6]{Cle26b}.
+\leanok
+\uses{lem:attained-support, lem:attained-maximal}
+\cite[\S 6]{Cle26b}: subtracting $c = \min(a, b) > 0$ from both coordinates increases the e-variable
+by $c$ at $q$. If $b = 0$ the support function is attained at $(1/2, 1/4)$, in the interior of the
+triangle $\operatorname{conv} \Phi(\R)$, so every point is charged by a law with this mean; if
+$a = 0$ it is attained at $(1/4, 1/2)$.
 \end{proof}
+
+\section{Matrices as vectors of outer squares}
+
+The last two statistics are built from $x \mapsto x x^\top$. A matrix is the vector of its entries,
+with the trace inner product.
+
+\begin{definition}
+\label{def:outer-sq}
+\lean{Clerico2026Sequential.outerSq}
+\leanok
+The outer square $x x^\top$ of $x \in \R^d$, as a vector of $\R^{d \times d}$.
+\end{definition}
+
+\begin{lemma}
+\label{lem:outer-sq-psd}
+\lean{Clerico2026Sequential.posSemidef_iff_inner_outerSq, Clerico2026Sequential.smul_one_sub_posSemidef_iff}
+\leanok
+\uses{def:outer-sq}
+A matrix $M$ is positive semidefinite if and only if it is symmetric and
+$\ip{M}{x x^\top} \ge 0$ for every $x$. A symmetric $M$ satisfies $M \preceq \rho I$ if and only if
+$\ip{M}{x x^\top} \le \rho \|x\|^2$ for every $x$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$\ip{M}{x x^\top} = x^\top M x$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:outer-sq-spectral}
+\lean{Clerico2026Sequential.exists_orthonormalBasis_inner_eq, Clerico2026Sequential.exists_orthonormalBasis_eq_sum_smul}
+\leanok
+\uses{def:outer-sq}
+For a matrix $A$ there are an orthonormal basis $b$ and $a_1 \ge \dots \ge a_d$ with
+$\ip{A}{M} = \sum_k a_k \ip{M}{b_k b_k^\top}$ for every symmetric $M$. A symmetric $M$ is
+$\sum_k \ip{M}{b_k b_k^\top} b_k b_k^\top$ for some orthonormal basis $b$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The spectral theorem for the symmetric part of the matrix.
+\end{proof}
+
+\section{Zero mean under a covariance bound}
 
 \begin{proposition}
 \label{ex:covariance}
 \lean{Clerico2026Sequential.example_covariance}
 \leanok
+\uses{def:maximal-bets}
 Zero mean under a covariance bound: bets characterised by a positive semidefinite block matrix,
 factors $1 + a \cdot x + x^\top A x - \operatorname{tr} A$, and $\LP^{\max} = \LP$
 \cite[\S 6]{Cle26b}.
 \end{proposition}
 
 \begin{proof}
-\cite[\S 6]{Cle26b}: every factor has mean $1$ under the laws of mean $0$ and covariance $I$, which
-charge every point.
+\leanok
+\uses{lem:attained-support, lem:attained-maximal, lem:outer-sq-psd, lem:outer-sq-spectral}
+By Lemma~\ref{lem:outer-sq-spectral}, $(0, N) \in \operatorname{conv} \Phi(\R^d)$ for every
+$N \succeq 0$. For $p > 0$ small enough, $(0, I)$ is $p \Phi(x) + p \Phi(-x) + (1 - 2p) (0, N)$ with
+$N \succeq 0$, so the laws of mean $0$ and covariance $I$ charge every point. If $(a, A)$ is a bet,
+then $0 \le 1 + a \cdot x + x^\top A x - \operatorname{tr} A$ for every $x$, so the symmetric part
+$A_s$ of $A$ is positive semidefinite. The support function is then attained at $(0, I)$, where it is
+$\operatorname{tr} A$. The block matrix has quadratic form
+$(x, t) \mapsto x^\top A x + t \, a \cdot x + t^2 (1 - \operatorname{tr} A)$.
 \end{proof}
+
+\section{Axial concentration on the sphere}
 
 \begin{proposition}
 \label{ex:axial}
 \lean{Clerico2026Sequential.example_axial}
 \leanok
+\uses{def:maximal-bets}
 Axial concentration on the sphere: the maximal affine e-variables are
 $1 + \beta((u^\top x)^2 - \rho)$ for $\rho \ge 1/2$, a strict subclass; for $\rho < 1/2$ every bet is
 maximal \cite[\S 6, Appendix A]{Cle26b}.
 \end{proposition}
 
 \begin{proof}
-\cite[Appendix A]{Cle26b}: support functions from the eigendecomposition; the measures
-$p \delta_{u_1} + (1 - p) Q$ and $p \delta_{u_1} + p \delta_{u_2} + (1 - 2p) Q$, with $Q$ uniform
-(erratum E1), give maximality.
+\leanok
+\uses{lem:attained-support, lem:attained-maximal, lem:outer-sq-psd, lem:outer-sq-spectral}
+\cite[Appendix A]{Cle26b}: let $a_1 \ge a_2 \ge a_3$ and $b$ be the eigenvalues and eigenvectors of
+the symmetric part of a matrix. For $w \in [0, \rho]^3$ of sum $1$, the matrix
+$\sum_k w_k b_k b_k^\top$ is in $S$, and the support function is the largest value of
+$\sum_k a_k w_k$. It is attained at $w = (\rho, 1 - \rho, 0)$ for $\rho \ge 1/2$ and at
+$w = (\rho, \rho, 1 - 2\rho)$ for $\rho < 1/2$. If every $w_k$ is positive, the laws with second
+moment matrix $\sum_k w_k b_k b_k^\top$ charge every point: for $0 < p \le \min_k w_k$, removing
+$p x x^\top$ leaves a positive semidefinite matrix, a combination of $z z^\top$ with $z$ in the
+sphere by Lemma~\ref{lem:outer-sq-spectral}. This takes the place of the uniform law of the paper
+(erratum E1). For $\rho < 1/2$, Lemma~\ref{lem:attained-maximal} applies to every bet. For
+$\rho \ge 1/2$ it applies to $\beta u u^\top$ with $w = (\rho, (1-\rho)/2, (1-\rho)/2)$; a bet is
+below $(a_1 - a_2) b_1 b_1^\top$, and the bet $- v v^\top$ is strictly below $0$.
 \end{proof}

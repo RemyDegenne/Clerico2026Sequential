@@ -57,7 +57,9 @@ status:
     Phase 2 (2026-12-12): Lemmas 1-5, Proposition 1 and Theorem 1 are proved. Lemma 6,
     Proposition 2 and Corollary 1 are proved, from new general forms in ForLMLExplore/ (a
     measurable selection from closed relations, the maximal bets, the minimal complete classes).
-  sorry_count: 4
+    The four examples are proved, with a criterion for maximal bets in ForLMLExplore/. No sorry
+    is left.
+  sorry_count: 0
   sorry_in_definitions: 0
 
 automation:
@@ -150,22 +152,22 @@ alignment:
     - source: "ex:ball — Section 6, bounded multivariate mean"
       lean: "Clerico2026Sequential.example_bounded_mean"
       module: "Clerico2026Sequential.Cle2026b.ExampleBoundedMean"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "ex:median — Section 6, median"
       lean: "Clerico2026Sequential.example_median"
       module: "Clerico2026Sequential.Cle2026b.ExampleMedian"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "ex:covariance — Section 6, zero mean under a covariance bound"
       lean: "Clerico2026Sequential.example_covariance"
       module: "Clerico2026Sequential.Cle2026b.ExampleCovariance"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: "General matrices act through their symmetric part; the support-function formula is not stated."
     - source: "ex:axial — Section 6 and Appendix A, axial concentration"
       lean: "Clerico2026Sequential.example_axial"
       module: "Clerico2026Sequential.Cle2026b.ExampleAxial"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: "The maximal classes and their parametrizations; the eigenvalue formulas for the support function and the bets are not stated."

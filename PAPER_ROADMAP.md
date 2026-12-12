@@ -26,7 +26,8 @@ Paper: RemyDegenne/Clerico2026Sequential · LMLExplore 906e1d934ae0 · LMLRoadma
 | R18 | The one-step null, its complete class, the sequential complete class and the selection of linear functionals, as the paper states them | paper | | proved | `Cle2026b/Lemma1.lean`, `Cle2026b/Lemma2.lean`, `Cle2026b/Proposition1.lean`, `Cle2026b/Lemma3.lean`, `Cle2026b/Theorem1.lean`, `Cle2026b/Lemma5.lean` |
 | R19 | One-step domination over every member of the conditional null | paper | | proved | `Cle2026b/Lemma4.lean` |
 | R20 | Maximal bets and minimal complete classes, as the paper states them | paper | | proved | `Cle2026b/Lemma6.lean`, `Cle2026b/Proposition2.lean`, `Cle2026b/Corollary1.lean` |
-| R21 | The four examples: bounded multivariate mean, median, zero mean under a covariance bound, axial concentration | paper | | todo | `Cle2026b/ExampleBoundedMean.lean`, `Cle2026b/ExampleMedian.lean`, `Cle2026b/ExampleCovariance.lean`, `Cle2026b/ExampleAxial.lean` |
+| R21 | The four examples: bounded multivariate mean, median, zero mean under a covariance bound, axial concentration | paper | | proved | `Cle2026b/ExampleBoundedMean.lean`, `Cle2026b/ExampleMedian.lean`, `Cle2026b/OuterSquare.lean`, `Cle2026b/ExampleCovariance.lean`, `Cle2026b/ExampleAxial.lean` |
+| R22 | A criterion for maximal bets: the support function attained at a mean whose laws charge the effective domain | staged | S1 | proved | `ForLMLExplore/EValues/MeanNull/AttainedSupport.lean` |
 
 ## Notes
 
@@ -125,5 +126,25 @@ Paper: RemyDegenne/Clerico2026Sequential · LMLExplore 906e1d934ae0 · LMLRoadma
   target asks for this form.
 - R21: the matrices of the examples are vectors of `EuclideanSpace ℝ (Fin d × Fin d)`, whose inner
   product is the trace inner product. The examples name no object that another paper would reuse.
+  Their maximal bets all come from the criterion of R22.
+- R22: `ProbabilityTheory.mem_maximalBets_of_meanSupport_eq_inner`, from
+  `ProbabilityTheory.mem_maximalBets_of_forall_exists_lintegral_eq_one` of R16, and the support
+  function at an attained maximum, `ProbabilityTheory.meanSupport_eq_inner`. The hypothesis on the
+  laws of mean `y` is `effectiveDomain Φ S ⊆ effectiveDomain Φ {y}`. The file also has the
+  monotonicity of the effective domain and the real form of the bets and of their affine e-variables
+  at a finite support function, API of R10 that the port can put in its file. It rests on R10 and R16.
 
 ## Proposed targets
+
+### S1. A criterion for maximal bets against a mean in a convex set
+
+Let `Φ : 𝓧 → V` be a measurable statistic with values in a finite-dimensional real inner product
+space and `S ⊆ V` convex. A bet `λ` whose support function `σ(λ)` is attained, over the feasible means,
+at a point `y ∈ S` in the relative interior of the convex hull of the values of `Φ` on the effective
+domain is maximal: its affine e-variable has mean `1` under laws of mean `y`, which charge every point
+of the effective domain. For an equality constraint `S = {m}` every bet satisfies the condition
+[Cle26b, Corollary 1]. With it, the minimal complete classes of the standard inequality constraints:
+a mean in a ball of radius `ε < 1` in the unit ball of a finite-dimensional space, where every bet is
+maximal; a quantile of level in `(0, 1)`, where the maximal bets are one-sided; a zero mean under a
+covariance
+bound, where every bet is maximal [Cle26b, §6].
