@@ -7,6 +7,7 @@ module
 
 public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.Maximal
 public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.SequentialCompleteClass
+import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.MinimalCompleteClass
 
 /-!
 # Proposition 2: the minimal complete classes
@@ -39,7 +40,8 @@ theorem proposition_2 (hΦ : Measurable Φ) (hS : Convex ℝ S) (hne : (meanNull
     IsMinimalCompleteClass ⊤ {E | IsEVar E (meanNull Φ S)} (affineEVar Φ S '' maximalBets Φ S) ∧
       IsMinimalCompleteClass ⊤ {E | IsEProcess E Filtration.piLT (condMeanNull Φ S)}
         {E | ∃ l : ℕ → (ℕ → 𝓧) → V, (∀ k, Measurable[Filtration.piLT k] (l k)) ∧
-          (∀ k ω, l k ω ∈ maximalBets Φ S) ∧ E = affineWealth Φ S l} := by
-  sorry
+          (∀ k ω, l k ω ∈ maximalBets Φ S) ∧ E = affineWealth Φ S l} :=
+  ⟨isMinimalCompleteClass_affineEVar_maximalBets hΦ hS hne,
+    isMinimalCompleteClass_predictableWealths hΦ hS hne⟩
 
 end Clerico2026Sequential

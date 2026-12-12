@@ -38,7 +38,7 @@ theorem lemma_6 (hΦ : Measurable Φ) (hS : Convex ℝ S) (hne : (meanNull Φ S)
     MeasurableSet (maximalBets Φ S) ∧ ∃ J : V → V, Measurable J ∧
       (∀ l ∈ meanBets Φ S, J l ∈ maximalBets Φ S ∧
         ∀ x, affineEVar Φ S l x ≤ affineEVar Φ S (J l) x) ∧
-      ∀ l ∈ maximalBets Φ S, J l = l := by
-  sorry
+      ∀ l ∈ maximalBets Φ S, J l = l :=
+  exists_measurable_mem_maximalBets hΦ hS hne
 
 end Clerico2026Sequential

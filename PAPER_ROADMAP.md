@@ -21,11 +21,11 @@ Paper: RemyDegenne/Clerico2026Sequential · LMLExplore 906e1d934ae0 · LMLRoadma
 | R13 | The continuation envelope of a process and the grafting of finitely supported continuations | target | EValues 4.4 | PR #910 | `ForLMLExplore/EValues/EProcess/TreeLaw.lean`, `ForLMLExplore/EValues/EProcess/Envelope.lean` |
 | R14 | The envelope by backward induction and its upper semi-analyticity | target | EValues 4.4 | proved | `ForLMLExplore/EValues/EProcess/SemiAnalyticEnvelope.lean`, `ForLMLExplore/EValues/MeanNull/SemiAnalytic.lean` |
 | R15 | The sequential complete class for a conditional mean in a convex set, and maximality for an equality constraint | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/SequentialCompleteClass.lean` |
-| R16 | Maximal bets: they form a Borel set, and a Borel map sends each bet to a maximal bet that dominates it | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Maximal.lean`, `ForLMLExplore/MeasureTheory/Constructions/Polish/ClosedSelection.lean` |
-| R17 | The minimal complete classes of e-variables and e-processes for a mean in a convex set | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/MinimalCompleteClass.lean` |
+| R16 | Maximal bets: they form a Borel set, and a Borel map sends each bet to a maximal bet that dominates it | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/Maximal.lean`, `ForLMLExplore/MeasureTheory/Constructions/Polish/ClosedSelection.lean` |
+| R17 | The minimal complete classes of e-variables and e-processes for a mean in a convex set | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/MinimalCompleteClass.lean` |
 | R18 | The one-step null, its complete class, the sequential complete class and the selection of linear functionals, as the paper states them | paper | | proved | `Cle2026b/Lemma1.lean`, `Cle2026b/Lemma2.lean`, `Cle2026b/Proposition1.lean`, `Cle2026b/Lemma3.lean`, `Cle2026b/Theorem1.lean`, `Cle2026b/Lemma5.lean` |
 | R19 | One-step domination over every member of the conditional null | paper | | proved | `Cle2026b/Lemma4.lean` |
-| R20 | Maximal bets and minimal complete classes, as the paper states them | paper | | todo | `Cle2026b/Lemma6.lean`, `Cle2026b/Proposition2.lean`, `Cle2026b/Corollary1.lean` |
+| R20 | Maximal bets and minimal complete classes, as the paper states them | paper | | proved | `Cle2026b/Lemma6.lean`, `Cle2026b/Proposition2.lean`, `Cle2026b/Corollary1.lean` |
 | R21 | The four examples: bounded multivariate mean, median, zero mean under a covariance bound, axial concentration | paper | | todo | `Cle2026b/ExampleBoundedMean.lean`, `Cle2026b/ExampleMedian.lean`, `Cle2026b/ExampleCovariance.lean`, `Cle2026b/ExampleAxial.lean` |
 
 ## Notes
@@ -89,29 +89,34 @@ Paper: RemyDegenne/Clerico2026Sequential · LMLExplore 906e1d934ae0 · LMLRoadma
   classes are R16 and R17: `Clerico2025Optimality` leaves that part of the target open.
 - R16: EValues 4.4, "Restricting the bets to those whose affine e-variables are maximal gives the
   minimal complete class", needs [Cle26b, Lemma 6] with Borel maps, since the bets of an e-process
-  are Borel functions of the past. State it in the library for any measurable space and any convex
-  `S` with a nonempty null, and derive `lemma_6` in one line.
+  are Borel functions of the past. `ProbabilityTheory.exists_measurable_mem_maximalBets` is this
+  lemma, on any measurable space with measurable singletons and for any convex `S` with a nonempty
+  null.
 
   The paper selects the maximizers with the Arsenin–Kunugui theorem [Kec95, Theorem 18.18], which
-  no dependency has. It is not needed. `η ∈ D_λ` and `F η ≥ a` are linear inequalities in `η`, one
-  for each pair `(Φ x, s)` with `s` in the domain of the support function, and a countable dense set
-  of pairs gives the same ones: `⟪η, v n⟫ ≤ b n (λ, a)` for all `n`, with `b n` Borel. The set of
-  the `(b, η)` in `(ℕ → ℝ) × V` that satisfy them is closed. For a closed `F ⊆ Z × W` with `W`
-  σ-compact Polish, the projection of `F ∩ (Z × K)` is closed for every compact `K`, so the sets
-  `{z | (F_z ∩ U).Nonempty}`, `U` open, are Borel, and R6 gives a Borel selection on the projection
-  of `F`. That lemma is `lem:closed-selection` of the blueprint, to be put in `ClosedSelection.lean`.
-  It was checked in Lean at this tagging, from the statement of R6, in about 40 lines.
+  no dependency has. It is not needed. "`η` is a bet above `λ` with the value `a` or more at `y₀`" is
+  a family of linear inequalities in `η` whose coefficients are continuous in
+  `(meanSupport Φ S λ, λ, a)`, so it is a closed relation between this triple and `η`, and the triple
+  is a Borel function of `(λ, a)`. `IsClosed.exists_measurable_forall_mem` (`ClosedSelection.lean`)
+  selects from a closed relation `F ⊆ Z × W` with `W` σ-compact Polish, and
+  `IsClosed.measurableSet_setOf_exists` gives the measurability of its projection, both from R6.
 
   #913 has the selection half as `MeasureTheory.AnalyticSet.exists_measurable_forall_mem` (closed
   constraints indexed by the sections of an analytic set). If it is merged, the port uses it and
   brings only the measurability of the projection.
-- R17: state both classes with `Filter.IsMinimalCompleteClass ⊤`, everywhere and not almost surely.
-  Completeness is R11 or R15, then the map of R16 applied to each bet. Maximality of the products is
-  the induction on time of [Cle26b, proof of Proposition 2]. Every `l : V` is a maximal bet for an
-  equality constraint as soon as it is a bet, by `ProbabilityTheory.isExactEVar_affineEVar_singleton`,
-  so [Cle26b, Corollary 1] is a case. For `condMeanNull Φ S` both halves are stronger than for the
-  sequential null of R12, which contains it and so has fewer e-processes: derive the second from the
-  first, with `ProbabilityTheory.isEProcess_affineWealth_sequentialNull`.
+
+  With #912 the affine span of the values of `Φ` is `ProbabilityTheory.meanSpan Φ S`. With #906, a
+  point of `S` in the intrinsic interior can replace
+  `ProbabilityTheory.exists_mem_forall_direction_add_smul_mem`. `isClosed_meanBets`,
+  `convex_meanBets`, `coe_toReal_meanSupport` and `affineEVar_eq_ofReal` are API of R10 that the port
+  can put in its file.
+- R17: both classes are stated with `Filter.IsMinimalCompleteClass ⊤`, everywhere and not almost
+  surely. The e-processes are for `condMeanNull Φ S`
+  (`ProbabilityTheory.isMinimalCompleteClass_predictableWealths`) and for the sequential null of R12
+  (`ProbabilityTheory.isMinimalCompleteClass_predictableWealths_sequentialNull`), which contains the
+  first null and so has fewer e-processes: the second is derived from the first. [Cle26b, Corollary 1]
+  is the case `S = {m}`, where every bet is maximal (`ProbabilityTheory.maximalBets_singleton`). It
+  implies `ProbabilityTheory.isAdmissible_affineWealth_singleton` of R15.
 - R18: specializations of R9–R12 and R15. `theorem_1` has the extra hypothesis `E 0 ≤ 1` on its left
   side and no assumption that the null is nonempty, which the library theorem needs.
 - R19: the library needs the domination only over finitely supported continuations (R11, R13). The

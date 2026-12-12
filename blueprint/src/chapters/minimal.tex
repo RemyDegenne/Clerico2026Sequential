@@ -14,23 +14,56 @@ with $e_{J(\lambda)} \ge e_\lambda$ and $J(\lambda) = \lambda$ on $\LP^{\max}$
 \end{lemma}
 
 \begin{proof}
-\uses{lem:bets-bounded, lem:closed-selection, prop:evar}
-\cite[proof of Lemma 6]{Cle26b}: with $z_\star \in S \cap \operatorname{relint} C$ and
-$F(\eta) = 1 + \langle \eta, z_\star \rangle - \sP(\eta)$, the dominating bets $D_\lambda$ in
-$\lambda + V_C$ form a compact set (Lemma~\ref{lem:bets-bounded}), $F$ is upper semicontinuous and
-$r \|\eta - \lambda\| \le F(\eta) - F(\lambda)$ for $\eta \in D_\lambda$. So $F$ has a maximum
-$j(\lambda)$ on $D_\lambda$, its maximizers are maximal bets, and
+\leanok
+\uses{lem:relint-point, lem:bets-bounded, lem:closed-selection, lem:maximal-affine}
+With $z_\star$ the point of Lemma~\ref{lem:relint-point}, let
+$F(\eta) = 1 + \langle \eta, z_\star \rangle - \sP(\eta)$, the value at $z_\star$ of the affine
+function that defines $e_\eta$, and let $D_\lambda$ be the set of the bets $\eta$ with
+$e_\eta \ge e_\lambda$.
+
+\emph{Maximum.} $F \le 1$ since $z_\star \in S$. Projecting $\eta$ on $V_C$ changes neither $e_\eta$
+nor $F(\eta)$, and the bets in $V_C$ are bounded (Lemma~\ref{lem:bets-bounded}). So $F$ has a maximum
+$j(\lambda)$ on $D_\lambda$, by compactness.
+
+\emph{Maximality.} If $\eta \in D_\lambda$ has $F(\eta) = j(\lambda)$ and $e_{\eta'} \ge e_\eta$, then
+$\eta' \in D_\lambda$ and $F(\eta') \le F(\eta)$. The difference of the two affine functions is
+nonnegative on $C$ and zero at $z_\star$, a point of the relative interior, so it is zero on $C$ and
+$e_{\eta'} = e_\eta$. By Lemma~\ref{lem:maximal-affine}, $\eta$ is a maximal bet. Conversely, for a
+maximal $\lambda$ a maximizer $\eta$ has $e_\eta = e_\lambda$, so $F(\lambda) = j(\lambda)$. Hence
 $\LP^{\max} = \{\lambda \in \LP : F(\lambda) = j(\lambda)\}$.
 
-The measurability does not need the Arsenin--Kunugui theorem that the paper uses. The conditions
-$\eta \in D_\lambda$ and $F(\eta) \ge a$ are linear inequalities in $\eta$: one for each pair
-$(\Phi(x), s)$ with $x \in \XP$ and $s \in S \cap \operatorname{aff} C$, one for each $s$, and
-finitely many for $\eta - \lambda \in V_C$. Countable dense sets of pairs and of $s$ give the same
-conditions, which read $\langle \eta, v_n \rangle \le b_n(\lambda, a)$ for all $n$, with $b_n$ Borel
-since $\sP$ is. The pairs $(b, \eta) \in \mathbb{R}^{\mathbb{N}} \times V$ that satisfy them form a
-closed set. By Lemma~\ref{lem:closed-selection}, $\{j \ge a\}$ is Borel for every $a$, so $j$ is
-Borel, and a maximizer $J(\lambda)$, a solution for $a = j(\lambda)$, can be chosen Borel in
-$\lambda$. Then $\LP^{\max}$ is Borel, and $J$ is set to the identity on it.
+\emph{Measurability.} This does not need the Arsenin--Kunugui theorem that the paper uses. For
+$\lambda \in \LP$ and $c = \sP(\lambda)$, the conditions $\eta \in D_\lambda$ and $F(\eta) \ge a$ say
+that, for all $s \in S \cap \operatorname{aff} C$ and $x \in \XP$,
+\[
+\langle \eta, s \rangle \le c + \langle \eta, \Phi(x) \rangle - \langle \lambda, \Phi(x) \rangle
+\quad \text{and} \quad
+\langle \eta, s \rangle \le 1 + \langle \eta, z_\star \rangle - a .
+\]
+They define a closed set of $((c, \lambda, a), \eta) \in (\mathbb{R} \times V \times \mathbb{R})
+\times V$, whose parameter $(\sP(\lambda), \lambda, a)$ is Borel in $(\lambda, a)$. By
+Lemma~\ref{lem:closed-selection}, $\{\lambda \in \LP : j(\lambda) \ge a\}$ is Borel for every $a$, so
+$j$ is Borel, and the selection at $(\sP(\lambda), \lambda, j(\lambda))$ is a maximizer Borel in
+$\lambda$. Then $\LP^{\max}$ is Borel, and $J$ is the identity on it and this selection elsewhere.
+\end{proof}
+
+\begin{lemma}
+\label{lem:maximal-products}
+\lean{ProbabilityTheory.isAdmissible_affineWealth}
+\leanok
+\uses{def:maximal-bets}
+If $\HP \ne \emptyset$, a predictable product with Borel bets in $\LP^{\max}$ is a maximal e-process
+for $\HP^\infty$ \cite[proof of Proposition 2]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{thm:eprocess-maj, lem:maximal-affine}
+An e-process above the product of the bets $\lambda$ is below the product of some bets $\eta$, by
+Theorem~\ref{thm:eprocess-maj}. The two products are equal, by induction on time. Where they have the
+same value $w$ at time $n$, with $0 < w < \infty$, their order at time $n + 1$ for every next
+observation gives $e_{\lambda_n} \le e_{\eta_n}$, and equality since $\lambda_n$ is maximal. If
+$w = 0$ both are $0$ as long as the path stays in $\XP$, and off $\XP$ both are $\infty$.
 \end{proof}
 
 \begin{proposition}
@@ -44,9 +77,28 @@ Borel bets in $\LP^{\max}$ are the minimal complete classes of e-variables and e
 \end{proposition}
 
 \begin{proof}
-\uses{prop:evar, thm:eprocess-maj, lem:mcc}
+\leanok
+\uses{prop:evar, thm:eprocess-maj, lem:mcc, lem:maximal-products}
 Completeness: Proposition~\ref{prop:evar} or Theorem~\ref{thm:eprocess-maj}, then $J$. Maximality of
-the products: induction on time, as in \cite[proof of Proposition 2]{Cle26b}.
+the products: Lemma~\ref{lem:maximal-products}. In Lean, the library's general forms
+\texttt{isMinimalCompleteClass\_affineEVar\_maximalBets} and
+\texttt{isMinimalCompleteClass\_predictableWealths}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:mcc-sequential-null}
+\lean{ProbabilityTheory.isMinimalCompleteClass_predictableWealths_sequentialNull}
+\leanok
+\uses{lem:mcc}
+If $\HP \ne \emptyset$, the predictable products with Borel bets in $\LP^{\max}$ are also the
+minimal complete class of e-processes for the larger null under which the conditional laws are in
+$\HP$ and the observations of $\Phi$ need not be integrable.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{prop:mcc}
+A larger null has fewer e-processes, and the products are still e-processes for it.
 \end{proof}
 
 \begin{corollary}
@@ -58,7 +110,9 @@ minimal complete \cite[Corollary 1]{Cle26b}.
 \end{corollary}
 
 \begin{proof}
-\uses{thm:eprocess-maj}
-Each $e_\lambda$ has mean $1$ under every member and every point is charged; the library's
-\texttt{isAdmissible\_affineWealth\_singleton} and Theorem~\ref{thm:eprocess-maj}.
+\leanok
+\uses{lem:exact-maximal, prop:mcc}
+Each $e_\lambda$ has mean $1$ under every member of $\HP$ (the library's
+\texttt{isExactEVar\_affineEVar\_singleton}), and every point of $\XP$ is charged:
+Lemma~\ref{lem:exact-maximal} gives $\LP^{\max} = \LP$, and Proposition~\ref{prop:mcc} the rest.
 \end{proof}

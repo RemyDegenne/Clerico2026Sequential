@@ -22,8 +22,10 @@ public import Clerico2026Sequential.ForLMLExplore.EValues.EProcess.TreeLaw
 public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.Basic
 public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.CompleteClass
 public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.Maximal
+public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.MinimalCompleteClass
 public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.SemiAnalytic
 public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.Sequential
 public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.SequentialCompleteClass
+public import Clerico2026Sequential.ForLMLExplore.MeasureTheory.Constructions.Polish.ClosedSelection
 public import Clerico2026Sequential.ForLMLExplore.MeasureTheory.Constructions.Polish.HyperplaneSelection
 public import Clerico2026Sequential.ForLMLExplore.MeasureTheory.Constructions.Polish.SemiAnalytic

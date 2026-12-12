@@ -54,8 +54,10 @@ status:
     Clerico2026Sequential/Cle2026b/, listed in alignment.statements with their blueprint labels.
     ForLMLExplore/ holds the library copied from RemyDegenne/Clerico2025Optimality at 9ae4f7b
     (no sorry) and the new definition of the maximal bets.
-    Phase 2 (2026-12-12): Lemmas 1-5, Proposition 1 and Theorem 1 are proved.
-  sorry_count: 7
+    Phase 2 (2026-12-12): Lemmas 1-5, Proposition 1 and Theorem 1 are proved. Lemma 6,
+    Proposition 2 and Corollary 1 are proved, from new general forms in ForLMLExplore/ (a
+    measurable selection from closed relations, the maximal bets, the minimal complete classes).
+  sorry_count: 4
   sorry_in_definitions: 0
 
 automation:
@@ -132,18 +134,18 @@ alignment:
     - source: "lem:mcc — Lemma 6"
       lean: "Clerico2026Sequential.lemma_6"
       module: "Clerico2026Sequential.Cle2026b.Lemma6"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "J is a Borel map on V with the stated properties on the bets."
     - source: "prop:mcc — Proposition 2"
       lean: "Clerico2026Sequential.proposition_2"
       module: "Clerico2026Sequential.Cle2026b.Proposition2"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "cor:mcc — Corollary 1"
       lean: "Clerico2026Sequential.corollary_1"
       module: "Clerico2026Sequential.Cle2026b.Corollary1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "ex:ball — Section 6, bounded multivariate mean"
       lean: "Clerico2026Sequential.example_bounded_mean"

@@ -7,6 +7,7 @@ module
 
 public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.Maximal
 public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.SequentialCompleteClass
+import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.MinimalCompleteClass
 
 /-!
 # Corollary 1: equality constraints
@@ -37,7 +38,7 @@ theorem corollary_1 (hΦ : Measurable Φ) {m : V} (hne : (meanNull Φ {m}).Nonem
     maximalBets Φ {m} = meanBets Φ {m} ∧
       IsMinimalCompleteClass ⊤ {E | IsEProcess E Filtration.piLT (condMeanNull Φ {m})}
         {E | ∃ l : ℕ → (ℕ → 𝓧) → V, (∀ k, Measurable[Filtration.piLT k] (l k)) ∧
-          (∀ k ω, l k ω ∈ meanBets Φ {m}) ∧ E = affineWealth Φ {m} l} := by
-  sorry
+          (∀ k ω, l k ω ∈ meanBets Φ {m}) ∧ E = affineWealth Φ {m} l} :=
+  ⟨maximalBets_singleton hΦ hne, isMinimalCompleteClass_predictableWealths_singleton hΦ hne⟩
 
 end Clerico2026Sequential

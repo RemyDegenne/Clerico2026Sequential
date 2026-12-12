@@ -73,9 +73,9 @@ the trace inner product.
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
-| `lem:mcc` | Lemma 6 | `lemma_6` | the paper's proof: `D_λ` compact (`lem:bets-bounded`), `F` upper semicontinuous; the Borel maximum and maximizer come from `lem:closed-selection`, in place of the Arsenin–Kunugui theorem |
-| `prop:mcc` | Proposition 2 | `proposition_2` | Proposition 1, Theorem 1, Lemma 6; `exists_isMinimalCompleteClass_iff` |
-| `cor:mcc` | Corollary 1 | `corollary_1` | exactness of the affine e-variables (`isExactEVar_affineEVar_singleton`), `isAdmissible_affineWealth_singleton`, Theorem 1 |
+| `lem:mcc` | Lemma 6 | `lemma_6` | `exists_measurable_mem_maximalBets`: the paper's proof, with `z⋆` from `lem:relint-point` and compactness from `lem:bets-bounded`; the Borel maximum and maximizer come from `lem:closed-selection`, in place of the Arsenin–Kunugui theorem |
+| `prop:mcc` | Proposition 2 | `proposition_2` | `isMinimalCompleteClass_affineEVar_maximalBets`, `isMinimalCompleteClass_predictableWealths`; maximality of the products is `lem:maximal-products` |
+| `cor:mcc` | Corollary 1 | `corollary_1` | exactness of the affine e-variables (`isExactEVar_affineEVar_singleton`) with `lem:exact-maximal`, then Proposition 2 |
 
 ### Chapter `examples.tex` (area C)
 
@@ -95,14 +95,20 @@ the trace inner product.
   Tau Ceti's Kuratowski–Ryll-Nardzewski theorem `TauCeti.exists_measurable_forall_mem`. File
   `ForLMLExplore/MeasureTheory/Constructions/Polish/ClosedSelection.lean`. LMLExplore's open #913 has
   the selection half.
-- `lem:bets-bounded`: bets in the direction of `aff Φ(D)` lie in a ball of radius `1/r`
-  [Cle26b, proof of Lemma 6].
+- `lem:relint-point`: a point `z⋆ ∈ S` in the relative interior of `C = conv Φ(D)`, described by its
+  directions: from `z⋆` one can move inside `C` in every direction of `aff C`.
+- `lem:bets-bounded`: the bets in the direction of `aff Φ(D)` form a bounded set
+  [Cle26b, proof of Lemma 6], by the uniform boundedness principle, with no explicit radius.
+- `lem:maximal-affine`, `lem:exact-maximal`: maximality among the affine e-variables suffices, and a
+  bet is maximal when each point of the effective domain is charged by a member of the null under
+  which its affine e-variable has mean `1`. The second one serves the examples too.
 
 Changed on 2026-12-12, at the tagging of `PAPER_ROADMAP.md`: the first outline planned the theorem
 on Borel sets with compact sections [Kec95, Theorem 28.8] here, as the paper uses the
 Arsenin–Kunugui theorem [Kec95, Theorem 18.18] in its proof of Lemma 6. The dominating bets are cut
-out by countably many linear inequalities whose right-hand sides are Borel in `λ`, so closed
-relations suffice (proof of `lem:mcc` in the blueprint).
+out by linear inequalities that depend on `λ` continuously, but for the number `σ(λ)`, which is Borel
+in `λ`. So they define a closed relation between `(σ(λ), λ, a)` and the dominating bet, and closed
+relations suffice (proof of `lem:mcc` in the blueprint). No countable dense family is needed.
 
 The general forms of Lemma 6 and Proposition 2 go to `ForLMLExplore/EValues/MeanNull/Maximal.lean`
 and `MinimalCompleteClass.lean` (R16 and R17 of `PAPER_ROADMAP.md`), and the files of `Cle2026b/`

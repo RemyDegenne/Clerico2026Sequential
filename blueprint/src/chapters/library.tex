@@ -13,12 +13,15 @@ The maximal bets: those whose affine e-variable is a maximal e-variable \cite[\S
 
 \begin{lemma}
 \label{lem:closed-selection}
+\lean{IsClosed.measurableSet_setOf_exists, IsClosed.exists_measurable_forall_mem}
+\leanok
 Let $Z$ be a topological space whose open sets are measurable, $W$ a nonempty $\sigma$-compact
 Polish space and $F \subseteq Z \times W$ a closed set. The projection of $F$ on $Z$ is measurable,
 and there is a measurable $f : Z \to W$ with $(z, f(z)) \in F$ for every $z$ in that projection.
 \end{lemma}
 
 \begin{proof}
+\leanok
 For a compact $K \subseteq W$ the projection of $F \cap (Z \times K)$ is closed. An open
 $U \subseteq W$ is a countable union of compact sets, so the set of the $z$ whose section $F_z$
 meets $U$ is a countable union of closed sets. For $U = W$ it is the projection of $F$. On that
@@ -28,13 +31,62 @@ is extended by a constant.
 \end{proof}
 
 \begin{lemma}
-\label{lem:bets-bounded}
-If $\HP \ne \emptyset$ and $z_\star + r B \subseteq \operatorname{conv} \Phi(\XP)$ within its affine span, with
-$z_\star \in S$, the bets in the direction of that span lie in the ball of radius $1/r$
-\cite[proof of Lemma 6]{Cle26b}.
+\label{lem:relint-point}
+\lean{ProbabilityTheory.exists_mem_forall_direction_add_smul_mem}
+\leanok
+Let $C = \operatorname{conv} \Phi(\XP)$ and let $V_C$ be the direction of its affine span. If
+$\HP \ne \emptyset$, there is a $z_\star \in S \cap C$ such that, for every $v \in V_C$,
+$z_\star + \varepsilon v \in C$ for some $\varepsilon > 0$: $z_\star$ is in the relative interior
+of $C$.
 \end{lemma}
 
 \begin{proof}
-$1 + \langle \lambda, z \rangle \ge \sP(\lambda) \ge \langle \lambda, z_\star \rangle$ at
-$z = z_\star - r \lambda / \|\lambda\|$.
+\leanok
+The library's \texttt{exists\_effectiveDomain\_eq}: $\XP$ is the preimage under $\Phi$ of the
+smallest face of $\operatorname{conv} \Phi(\cX)$ through a point of $S$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bets-bounded}
+\lean{ProbabilityTheory.isBounded_meanBets_inter_direction}
+\leanok
+If $\HP \ne \emptyset$, the bets in $V_C$ form a bounded set \cite[proof of Lemma 6]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:relint-point}
+For a bet $\lambda$, $1 + \langle \lambda, z \rangle \ge \sP(\lambda) \ge \langle \lambda, z_\star
+\rangle$ on $\Phi(\XP)$, hence on $C$. At $z = z_\star \pm \varepsilon v$ this bounds
+$|\langle \lambda, v \rangle|$ uniformly in $\lambda$, for each $v \in V_C$. The uniform boundedness
+principle on $V_C$ concludes.
+\end{proof}
+
+\begin{lemma}
+\label{lem:maximal-affine}
+\lean{ProbabilityTheory.mem_maximalBets_iff}
+\leanok
+\uses{def:maximal-bets}
+A bet $\lambda$ is maximal if and only if $e_\eta \le e_\lambda$ for every bet $\eta$ with
+$e_\lambda \le e_\eta$ \cite[\S 5]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Every e-variable is below an affine one, by the library's \texttt{isEVar\_meanNull\_iff}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:exact-maximal}
+\lean{ProbabilityTheory.mem_maximalBets_of_forall_exists_lintegral_eq_one}
+\leanok
+\uses{def:maximal-bets}
+A bet $\lambda$ is maximal as soon as every point of $\XP$ is charged by some $P \in \HP$ with
+$\mathbb{E}_P[e_\lambda] = 1$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+An e-variable $E \ge e_\lambda$ has $\mathbb{E}_P[E] \le 1 = \mathbb{E}_P[e_\lambda]$, so it is
+equal to $e_\lambda$ $P$-almost surely, hence at the charged point. Off $\XP$, $e_\lambda = \infty$.
 \end{proof}
