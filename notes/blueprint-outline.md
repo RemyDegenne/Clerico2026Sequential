@@ -100,8 +100,9 @@ each point to charge. The linear algebra of `x xᵀ` that the last two examples 
 - `lem:closed-selection`: for `Z` a topological space with measurable open sets and `W` a σ-compact
   Polish space, a closed `F ⊆ Z × W` has a Borel projection on `Z` and a Borel selection over it, from
   Tau Ceti's Kuratowski–Ryll-Nardzewski theorem `TauCeti.exists_measurable_forall_mem`. File
-  `ForLMLExplore/MeasureTheory/Constructions/Polish/ClosedSelection.lean`. LMLExplore's open #913 has
-  the selection half.
+  `ForLMLExplore/MeasureTheory/Constructions/Polish/ClosedSelection.lean`. LMLExplore's open #916
+  ports it (R16 of `PAPER_ROADMAP.md`), with the selection of maximizers that the proof of `lem:mcc`
+  uses as a general theorem.
 - `lem:relint-point`: a point `z⋆ ∈ S` in the relative interior of `C = conv Φ(D)`, described by its
   directions: from `z⋆` one can move inside `C` in every direction of `aff C`.
 - `lem:bets-bounded`: the bets in the direction of `aff Φ(D)` form a bounded set
@@ -118,7 +119,7 @@ in `λ`. So they define a closed relation between `(σ(λ), λ, a)` and the domi
 relations suffice (proof of `lem:mcc` in the blueprint). No countable dense family is needed.
 
 The general forms of Lemma 6 and Proposition 2 go to `ForLMLExplore/EValues/MeanNull/Maximal.lean`
-and `MinimalCompleteClass.lean` (R16 and R17 of `PAPER_ROADMAP.md`), and the files of `Cle2026b/`
+and `MinimalCompleteClass.lean` (R23 and R17 of `PAPER_ROADMAP.md`), and the files of `Cle2026b/`
 specialize them: LMLRoadmaps EValues 4.4 asks for them.
 
 ## Dependencies
