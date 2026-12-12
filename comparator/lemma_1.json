@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_lemma_1",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Clerico2026Sequential.lemma_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

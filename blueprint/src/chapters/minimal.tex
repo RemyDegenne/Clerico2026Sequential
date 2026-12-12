@@ -1,0 +1,53 @@
+\chapter{Minimal complete class}
+\label{chap:minimal}
+
+This chapter follows \cite[\S 5, Appendix C]{Cle26b}. The maximal bets $\LP^{\max}$ are the
+library's \texttt{maximalBets}.
+
+\begin{lemma}
+\label{lem:mcc}
+\lean{Clerico2026Sequential.lemma_6}
+\leanok
+If $\HP \ne \emptyset$, $\LP^{\max}$ is Borel and there is a Borel $J$ mapping $\LP$ to $\LP^{\max}$
+with $e_{J(\lambda)} \ge e_\lambda$ and $J(\lambda) = \lambda$ on $\LP^{\max}$
+\cite[Lemma 6]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:bets-bounded, lem:compact-sections, prop:evar}
+\cite[proof of Lemma 6]{Cle26b}: with $z_\star \in S \cap \operatorname{relint} C$ and
+$F(\eta) = 1 + \langle \eta, z_\star \rangle - \sP(\eta)$, the dominating bets $D_\lambda$ in
+$\lambda + V_C$ form a compact set (Lemma~\ref{lem:bets-bounded}), $F$ is upper semicontinuous and
+strictly increases along strict domination; the maximum $j(\lambda)$ of $F$ on $D_\lambda$ and a
+maximizer are Borel by Lemma~\ref{lem:compact-sections}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:mcc}
+\lean{Clerico2026Sequential.proposition_2}
+\leanok
+\uses{lem:mcc}
+If $\HP \ne \emptyset$, $\{e_\lambda : \lambda \in \LP^{\max}\}$ and the predictable products with
+Borel bets in $\LP^{\max}$ are the minimal complete classes of e-variables and e-processes
+\cite[Proposition 2]{Cle26b}.
+\end{proposition}
+
+\begin{proof}
+\uses{prop:evar, thm:eprocess-maj, lem:mcc}
+Completeness: Proposition~\ref{prop:evar} or Theorem~\ref{thm:eprocess-maj}, then $J$. Maximality of
+the products: induction on time, as in \cite[proof of Proposition 2]{Cle26b}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:mcc}
+\lean{Clerico2026Sequential.corollary_1}
+\leanok
+If $S = \{m\}$ and $\HP \ne \emptyset$, then $\LP^{\max} = \LP$ and the predictable products are
+minimal complete \cite[Corollary 1]{Cle26b}.
+\end{corollary}
+
+\begin{proof}
+\uses{thm:eprocess-maj}
+Each $e_\lambda$ has mean $1$ under every member and every point is charged; the library's
+\texttt{isAdmissible\_affineWealth\_singleton} and Theorem~\ref{thm:eprocess-maj}.
+\end{proof}

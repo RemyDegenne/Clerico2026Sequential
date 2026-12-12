@@ -1,0 +1,59 @@
+\chapter{E-process characterisation}
+\label{chap:sequential}
+
+This chapter follows \cite[\S 4]{Cle26b}. The conditional null $\HP^\infty$ and the predictable
+affine products are the library's \texttt{condMeanNull} and \texttt{affineWealth}.
+
+\begin{lemma}
+\label{lem:EePinfeproc}
+\lean{Clerico2026Sequential.lemma_3}
+\leanok
+Predictable affine products with Borel bets are e-processes for $\HP^\infty$
+\cite[Lemma 3]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+The library's \texttt{isEProcess\_affineWealth}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:eprocess-maj}
+\lean{Clerico2026Sequential.theorem_1}
+\leanok
+An adapted nonnegative process with $E_0 \le 1$ is an e-process for $\HP^\infty$ if and only if it is
+majorised by a predictable affine product with Borel bets \cite[Theorem 1]{Cle26b}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:EePinfeproc}
+The library's \texttt{isEProcess\_condMeanNull\_iff} when $\HP \neq \emptyset$; otherwise $\XP$ is
+empty, the products are $\infty$ after time $0$, and both sides reduce to $E_0 \le 1$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:dom}
+\lean{Clerico2026Sequential.lemma_4}
+\leanok
+If $\HP \ne \emptyset$ and $\XP = \cX$, every e-process is dominated at level $1$ by some
+$\lambda \in \LP$, for every member of $\HP^\infty$ and every bounded stopping time
+\cite[Lemma 4]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\uses{prop:evar}
+\cite[proof of Lemma 4]{Cle26b}: the library proves the domination over finitely supported
+continuations (\texttt{exists\_mem\_meanBets\_le\_affineEVar}); for a general continuation law,
+graft it below a finitely supported first step charging $x$ (possible as $\XP = \cX$).
+\end{proof}
+
+\begin{lemma}
+\label{lem:gem}
+\lean{Clerico2026Sequential.lemma_5}
+\leanok
+Borel selection of dominating linear functionals \cite[Lemma 5]{Cle26b}, which is
+\cite[Corollary 3]{Cle26c}.
+\end{lemma}
+
+\begin{proof}
+The library's \texttt{exists\_measurable\_le\_inner\_real}.
+\end{proof}

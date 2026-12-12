@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge_corollary_1",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Clerico2026Sequential.corollary_1",
+        "ProbabilityTheory.condMeanNull._proof_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

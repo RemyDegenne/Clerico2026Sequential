@@ -1,6 +1,6 @@
-# Paper roadmap: <title of the paper>
+# Paper roadmap: Sequential testing of conditionally constrained hypotheses
 
-Paper: PAPEROWNER/PAPERREPO · LMLExplore none · LMLRoadmaps none · Refreshed never
+Paper: RemyDegenne/Clerico2026Sequential · LMLExplore none · LMLRoadmaps none · Refreshed never
 
 ## Items
 

@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_example_median",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Clerico2026Sequential.example_median"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

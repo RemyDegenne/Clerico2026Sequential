@@ -1,0 +1,35 @@
+\chapter{Library prerequisites}
+\label{chap:library}
+
+The library-shaped material copied from \texttt{RemyDegenne/Clerico2025Optimality} is listed in
+\texttt{notes/blueprint-outline.md}. The new prerequisites:
+
+\begin{definition}
+\label{def:maximal-bets}
+\lean{ProbabilityTheory.maximalBets}
+\leanok
+The maximal bets: those whose affine e-variable is a maximal e-variable \cite[\S 5]{Cle26b}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:compact-sections}
+A Borel subset of a product of Polish spaces whose sections are compact has a Borel projection and
+a Borel uniformisation \cite[Theorem 28.8]{Kec95}.
+\end{lemma}
+
+\begin{proof}
+From Novikov's separation theorem (LMLExplore's
+\texttt{AnalyticSet.exists\_measurableSet\_superset\_iInter\_eq\_empty}), as in \cite[\S 28.B]{Kec95}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bets-bounded}
+If $\HP \ne \emptyset$ and $z_\star + r B \subseteq \operatorname{conv} \Phi(\XP)$ within its affine span, with
+$z_\star \in S$, the bets in the direction of that span lie in the ball of radius $1/r$
+\cite[proof of Lemma 6]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+$1 + \langle \lambda, z \rangle \ge \sP(\lambda) \ge \langle \lambda, z_\star \rangle$ at
+$z = z_\star - r \lambda / \|\lambda\|$.
+\end{proof}

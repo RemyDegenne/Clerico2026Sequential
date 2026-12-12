@@ -1,7 +1,7 @@
 # A paper project on top of LMLExplore. LMLExplore brings Mathlib, Tau Ceti and LML at the versions
 # it pins: never require them here, or at other revisions (`scripts/check-pins.sh` checks).
-name = "PaperLib"
-defaultTargets = ["PaperLib"]
+name = "Clerico2026Sequential"
+defaultTargets = ["Clerico2026Sequential"]
 lintDriver = "batteries/runLinter"
 
 [leanOptions]
@@ -25,7 +25,7 @@ name = "checkdecls"
 git = "https://github.com/PatrickMassot/checkdecls.git"
 
 [[lean_lib]]
-name = "PaperLib"
+name = "Clerico2026Sequential"
 
 # Comparator (https://github.com/leanprover/comparator) challenge and solution modules for the
 # headline results listed in formalization.yaml; see comparator/README.md. One library with a stub
@@ -39,4 +39,18 @@ leanOptions = { weak.linter.mathlibStandardSet = false, weak.linter.style.header
 globs = [
   "Comparator",
   "Solution",
+  "Challenge_lemma_1",
+  "Challenge_lemma_2",
+  "Challenge_proposition_1",
+  "Challenge_lemma_3",
+  "Challenge_theorem_1",
+  "Challenge_lemma_4",
+  "Challenge_lemma_5",
+  "Challenge_lemma_6",
+  "Challenge_proposition_2",
+  "Challenge_corollary_1",
+  "Challenge_example_bounded_mean",
+  "Challenge_example_median",
+  "Challenge_example_covariance",
+  "Challenge_example_axial",
 ]

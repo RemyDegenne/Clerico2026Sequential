@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_example_bounded_mean",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Clerico2026Sequential.example_bounded_mean"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

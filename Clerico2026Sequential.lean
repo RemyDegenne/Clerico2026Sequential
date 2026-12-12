@@ -1,0 +1,29 @@
+module  -- shake: keep-all --deprecated_module: ignore
+
+public import Clerico2026Sequential.Cle2026b.Corollary1
+public import Clerico2026Sequential.Cle2026b.ExampleAxial
+public import Clerico2026Sequential.Cle2026b.ExampleBoundedMean
+public import Clerico2026Sequential.Cle2026b.ExampleCovariance
+public import Clerico2026Sequential.Cle2026b.ExampleMedian
+public import Clerico2026Sequential.Cle2026b.Lemma1
+public import Clerico2026Sequential.Cle2026b.Lemma2
+public import Clerico2026Sequential.Cle2026b.Lemma3
+public import Clerico2026Sequential.Cle2026b.Lemma4
+public import Clerico2026Sequential.Cle2026b.Lemma5
+public import Clerico2026Sequential.Cle2026b.Lemma6
+public import Clerico2026Sequential.Cle2026b.Proposition1
+public import Clerico2026Sequential.Cle2026b.Proposition2
+public import Clerico2026Sequential.Cle2026b.Theorem1
+public import Clerico2026Sequential.ForLMLExplore.Analysis.Convex.Face
+public import Clerico2026Sequential.ForLMLExplore.Analysis.Convex.MeanHull
+public import Clerico2026Sequential.ForLMLExplore.EValues.EProcess.Envelope
+public import Clerico2026Sequential.ForLMLExplore.EValues.EProcess.SemiAnalyticEnvelope
+public import Clerico2026Sequential.ForLMLExplore.EValues.EProcess.TreeLaw
+public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.Basic
+public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.CompleteClass
+public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.Maximal
+public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.SemiAnalytic
+public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.Sequential
+public import Clerico2026Sequential.ForLMLExplore.EValues.MeanNull.SequentialCompleteClass
+public import Clerico2026Sequential.ForLMLExplore.MeasureTheory.Constructions.Polish.HyperplaneSelection
+public import Clerico2026Sequential.ForLMLExplore.MeasureTheory.Constructions.Polish.SemiAnalytic

@@ -5,55 +5,62 @@
 version: "v0.4"
 
 project:
-  name: "PAPERREPO"
+  name: "Clerico2026Sequential"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A formalization of E. Clerico, "Sequential testing of conditionally constrained hypotheses"
+    (arXiv:2606.06769v2), on top of LMLExplore and through it LML, Tau Ceti and Mathlib: the
+    single-step and sequential complete classes for a conditional mean of a finite-dimensional
+    statistic in a convex set, the Borel selection of dominating hyperplanes, the minimal
+    complete classes, and the four examples. The library-shaped part proved by the paper project
+    RemyDegenne/Clerico2025Optimality is copied from it. Phase 1: sorry-ed headline statements
+    with comparator challenges; phase 2: proofs.
   authors:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   responsible_maintainers:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   license: "Apache-2.0"
-  repository: "https://github.com/PAPEROWNER/PAPERREPO"
-  blueprint: "https://PAPEROWNER.github.io/PAPERREPO/blueprint/"
+  repository: "https://github.com/RemyDegenne/Clerico2026Sequential"
+  blueprint: "https://RemyDegenne.github.io/Clerico2026Sequential/blueprint/"
 
 repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "Sequential testing of conditionally constrained hypotheses"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Eugenio Clerico"
+    id: "arXiv:2606.06769v2; citations use the numbering of v2"
+    type: "preprint"
+    location: "Lemmas 1-6, Propositions 1-2, Theorem 1, Corollary 1 and the examples of Section 6 with Appendix A; the appendix lemmas are proof steps"
     relationship: "formalizes"
     license: ""
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv TeX source of v2 is in source/. The blueprint is a derived artifact of this
+      project. The formalizer is not an author of the paper. Errors found in the paper are in
+      notes/paper-errata.md.
 
 related_formalizations: []   # earlier or parallel formalizations of this paper, if any
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62L10"   # Sequential statistical analysis
+    - "62C07"   # Complete class results
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 (2026-12-12): 14 headline results stated with sorry, one file each in
+    Clerico2026Sequential/Cle2026b/, listed in alignment.statements with their blueprint labels.
+    ForLMLExplore/ holds the library copied from RemyDegenne/Clerico2025Optimality at 9ae4f7b
+    (no sorry) and the new definition of the maximal bets.
+  sorry_count: 14
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,14 +72,15 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
-  reviewers: []
+  status: "agent-reviewed"
+  reviewers: ["claude-opus-5-5"]
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The headline statements were checked against arXiv:2606.06769v2 by the agent that wrote them
+    (claude-opus-5-5), on 2026-12-12; the user chose agent review. The check found erratum E1 of
+    notes/paper-errata.md (a typo). Comparator checks that the project proves exactly them.
 
 alignment:
-  namespace: "PaperLib"
+  namespace: "Clerico2026Sequential"
   note: >-
     The full source-to-Lean map is the blueprint: each environment of blueprint/src/chapters/*.tex
     carries a \lean{} tag. Only the headline statements are repeated here. Each has its Literature
@@ -80,9 +88,81 @@ alignment:
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
     notes/paper-errata.md when the paper had to be corrected.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "PaperLib.<name>"
-      module: "PaperLib.PaperResults.<File>"
+    - source: "lem:XP — Lemma 1"
+      lean: "Clerico2026Sequential.lemma_1"
+      module: "Clerico2026Sequential.Cle2026b.Lemma1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Measurable singletons instead of a standard Borel space."
+    - source: "lem:EePevar — Lemma 2"
+      lean: "Clerico2026Sequential.lemma_2"
+      module: "Clerico2026Sequential.Cle2026b.Lemma2"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Measurable singletons instead of a standard Borel space."
+    - source: "prop:evar — Proposition 1"
+      lean: "Clerico2026Sequential.proposition_1"
+      module: "Clerico2026Sequential.Cle2026b.Proposition1"
+      status: "stated"
+      relation: "broadMatch"
+      note: "Measurable singletons instead of a standard Borel space."
+    - source: "lem:EePinfeproc — Lemma 3"
+      lean: "Clerico2026Sequential.lemma_3"
+      module: "Clerico2026Sequential.Cle2026b.Lemma3"
       status: "stated"
       relation: "exactMatch"
-      # erratum: "E1"
+    - source: "thm:eprocess-maj — Theorem 1"
+      lean: "Clerico2026Sequential.theorem_1"
+      module: "Clerico2026Sequential.Cle2026b.Theorem1"
+      status: "stated"
+      relation: "exactMatch"
+      note: "E 0 ≤ 1 is part of the paper's definition of an e-process."
+    - source: "lem:dom — Lemma 4"
+      lean: "Clerico2026Sequential.lemma_4"
+      module: "Clerico2026Sequential.Cle2026b.Lemma4"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "lem:gem — Lemma 5"
+      lean: "Clerico2026Sequential.lemma_5"
+      module: "Clerico2026Sequential.Cle2026b.Lemma5"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Polish spaces with their Borel σ-algebras instead of standard Borel spaces."
+    - source: "lem:mcc — Lemma 6"
+      lean: "Clerico2026Sequential.lemma_6"
+      module: "Clerico2026Sequential.Cle2026b.Lemma6"
+      status: "stated"
+      relation: "closeMatch"
+      note: "J is a Borel map on V with the stated properties on the bets."
+    - source: "prop:mcc — Proposition 2"
+      lean: "Clerico2026Sequential.proposition_2"
+      module: "Clerico2026Sequential.Cle2026b.Proposition2"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "cor:mcc — Corollary 1"
+      lean: "Clerico2026Sequential.corollary_1"
+      module: "Clerico2026Sequential.Cle2026b.Corollary1"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "ex:ball — Section 6, bounded multivariate mean"
+      lean: "Clerico2026Sequential.example_bounded_mean"
+      module: "Clerico2026Sequential.Cle2026b.ExampleBoundedMean"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "ex:median — Section 6, median"
+      lean: "Clerico2026Sequential.example_median"
+      module: "Clerico2026Sequential.Cle2026b.ExampleMedian"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "ex:covariance — Section 6, zero mean under a covariance bound"
+      lean: "Clerico2026Sequential.example_covariance"
+      module: "Clerico2026Sequential.Cle2026b.ExampleCovariance"
+      status: "stated"
+      relation: "hasPart"
+      note: "General matrices act through their symmetric part; the support-function formula is not stated."
+    - source: "ex:axial — Section 6 and Appendix A, axial concentration"
+      lean: "Clerico2026Sequential.example_axial"
+      module: "Clerico2026Sequential.Cle2026b.ExampleAxial"
+      status: "stated"
+      relation: "hasPart"
+      note: "The maximal classes and their parametrizations; the eigenvalue formulas for the support function and the bets are not stated."

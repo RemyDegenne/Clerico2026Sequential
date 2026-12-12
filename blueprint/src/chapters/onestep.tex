@@ -1,0 +1,42 @@
+\chapter{Single-step e-variables}
+\label{chap:onestep}
+
+This chapter follows \cite[\S\S 2--3]{Cle26b}. $\Phi : \cX \to V$ is measurable, $V$ a
+finite-dimensional real inner product space, and $S \subseteq V$ convex. The null $\HP$, its
+effective domain $\XP$, the support function $\sP$, the bets $\LP$ and the affine e-variables
+$e_\lambda$ are the library's \texttt{meanNull}, \texttt{effectiveDomain}, \texttt{meanSupport},
+\texttt{meanBets} and \texttt{affineEVar}.
+
+\begin{lemma}
+\label{lem:XP}
+\lean{Clerico2026Sequential.lemma_1}
+\leanok
+$\XP$ is measurable and carries every member of $\HP$ \cite[Lemma 1]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+The library's \texttt{measurableSet\_effectiveDomain} and \texttt{ae\_mem\_effectiveDomain}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:EePevar}
+\lean{Clerico2026Sequential.lemma_2}
+\leanok
+For $\lambda \in \LP$, $e_\lambda$ is an e-variable for $\HP$ \cite[Lemma 2]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+The library's \texttt{isEVar\_affineEVar}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:evar}
+\lean{Clerico2026Sequential.proposition_1}
+\leanok
+A measurable $E$ is an e-variable for $\HP$ if and only if $E \le e_\lambda$ for some
+$\lambda \in \LP$ \cite[Proposition 1]{Cle26b}.
+\end{proposition}
+
+\begin{proof}
+The library's \texttt{isEVar\_meanNull\_iff}.
+\end{proof}

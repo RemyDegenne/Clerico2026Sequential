@@ -1,0 +1,58 @@
+\chapter{Examples}
+\label{chap:examples}
+
+This chapter follows \cite[\S 6, Appendix A]{Cle26b}. In each example the effective domain is the
+whole space.
+
+\begin{proposition}
+\label{ex:ball}
+\lean{Clerico2026Sequential.example_bounded_mean}
+\leanok
+Bounded multivariate mean: $\sP(\lambda) = \varepsilon \|\lambda\|$,
+$\LP$ the ball of radius $1/(1+\varepsilon)$, and $\LP^{\max} = \LP$ \cite[\S 6]{Cle26b}.
+\end{proposition}
+
+\begin{proof}
+\cite[\S 6]{Cle26b}: $e_\eta \ge e_\lambda$ gives $\|\eta - \lambda\| \le \varepsilon \|\eta - \lambda\|$.
+\end{proof}
+
+\begin{proposition}
+\label{ex:median}
+\lean{Clerico2026Sequential.example_median}
+\leanok
+Median: $\LP = \{a, b \ge 0, a + b \le 2\}$ and $\LP^{\max} = \{\min(a, b) = 0\}$
+\cite[\S 6]{Cle26b}.
+\end{proposition}
+
+\begin{proof}
+\cite[\S 6]{Cle26b}.
+\end{proof}
+
+\begin{proposition}
+\label{ex:covariance}
+\lean{Clerico2026Sequential.example_covariance}
+\leanok
+Zero mean under a covariance bound: bets characterised by a positive semidefinite block matrix,
+factors $1 + a \cdot x + x^\top A x - \operatorname{tr} A$, and $\LP^{\max} = \LP$
+\cite[\S 6]{Cle26b}.
+\end{proposition}
+
+\begin{proof}
+\cite[\S 6]{Cle26b}: every factor has mean $1$ under the laws of mean $0$ and covariance $I$, which
+charge every point.
+\end{proof}
+
+\begin{proposition}
+\label{ex:axial}
+\lean{Clerico2026Sequential.example_axial}
+\leanok
+Axial concentration on the sphere: the maximal affine e-variables are
+$1 + \beta((u^\top x)^2 - \rho)$ for $\rho \ge 1/2$, a strict subclass; for $\rho < 1/2$ every bet is
+maximal \cite[\S 6, Appendix A]{Cle26b}.
+\end{proposition}
+
+\begin{proof}
+\cite[Appendix A]{Cle26b}: support functions from the eigendecomposition; the measures
+$p \delta_{u_1} + (1 - p) Q$ and $p \delta_{u_1} + p \delta_{u_2} + (1 - 2p) Q$, with $Q$ uniform
+(erratum E1), give maximality.
+\end{proof}
