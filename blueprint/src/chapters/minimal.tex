@@ -14,12 +14,23 @@ with $e_{J(\lambda)} \ge e_\lambda$ and $J(\lambda) = \lambda$ on $\LP^{\max}$
 \end{lemma}
 
 \begin{proof}
-\uses{lem:bets-bounded, lem:compact-sections, prop:evar}
+\uses{lem:bets-bounded, lem:closed-selection, prop:evar}
 \cite[proof of Lemma 6]{Cle26b}: with $z_\star \in S \cap \operatorname{relint} C$ and
 $F(\eta) = 1 + \langle \eta, z_\star \rangle - \sP(\eta)$, the dominating bets $D_\lambda$ in
 $\lambda + V_C$ form a compact set (Lemma~\ref{lem:bets-bounded}), $F$ is upper semicontinuous and
-strictly increases along strict domination; the maximum $j(\lambda)$ of $F$ on $D_\lambda$ and a
-maximizer are Borel by Lemma~\ref{lem:compact-sections}.
+$r \|\eta - \lambda\| \le F(\eta) - F(\lambda)$ for $\eta \in D_\lambda$. So $F$ has a maximum
+$j(\lambda)$ on $D_\lambda$, its maximizers are maximal bets, and
+$\LP^{\max} = \{\lambda \in \LP : F(\lambda) = j(\lambda)\}$.
+
+The measurability does not need the Arsenin--Kunugui theorem that the paper uses. The conditions
+$\eta \in D_\lambda$ and $F(\eta) \ge a$ are linear inequalities in $\eta$: one for each pair
+$(\Phi(x), s)$ with $x \in \XP$ and $s \in S \cap \operatorname{aff} C$, one for each $s$, and
+finitely many for $\eta - \lambda \in V_C$. Countable dense sets of pairs and of $s$ give the same
+conditions, which read $\langle \eta, v_n \rangle \le b_n(\lambda, a)$ for all $n$, with $b_n$ Borel
+since $\sP$ is. The pairs $(b, \eta) \in \mathbb{R}^{\mathbb{N}} \times V$ that satisfy them form a
+closed set. By Lemma~\ref{lem:closed-selection}, $\{j \ge a\}$ is Borel for every $a$, so $j$ is
+Borel, and a maximizer $J(\lambda)$, a solution for $a = j(\lambda)$, can be chosen Borel in
+$\lambda$. Then $\LP^{\max}$ is Borel, and $J$ is set to the identity on it.
 \end{proof}
 
 \begin{proposition}

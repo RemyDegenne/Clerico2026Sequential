@@ -12,14 +12,19 @@ The maximal bets: those whose affine e-variable is a maximal e-variable \cite[\S
 \end{definition}
 
 \begin{lemma}
-\label{lem:compact-sections}
-A Borel subset of a product of Polish spaces whose sections are compact has a Borel projection and
-a Borel uniformisation \cite[Theorem 28.8]{Kec95}.
+\label{lem:closed-selection}
+Let $Z$ be a topological space whose open sets are measurable, $W$ a nonempty $\sigma$-compact
+Polish space and $F \subseteq Z \times W$ a closed set. The projection of $F$ on $Z$ is measurable,
+and there is a measurable $f : Z \to W$ with $(z, f(z)) \in F$ for every $z$ in that projection.
 \end{lemma}
 
 \begin{proof}
-From Novikov's separation theorem (LMLExplore's
-\texttt{AnalyticSet.exists\_measurableSet\_superset\_iInter\_eq\_empty}), as in \cite[\S 28.B]{Kec95}.
+For a compact $K \subseteq W$ the projection of $F \cap (Z \times K)$ is closed. An open
+$U \subseteq W$ is a countable union of compact sets, so the set of the $z$ whose section $F_z$
+meets $U$ is a countable union of closed sets. For $U = W$ it is the projection of $F$. On that
+projection the sections are closed and nonempty, and the Kuratowski--Ryll-Nardzewski theorem
+\cite[Theorem 12.13]{Kec95} (Tau Ceti's \texttt{exists\_measurable\_forall\_mem}) gives $f$, which
+is extended by a constant.
 \end{proof}
 
 \begin{lemma}

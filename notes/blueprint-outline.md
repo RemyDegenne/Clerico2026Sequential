@@ -23,8 +23,9 @@ Theorems 2–3 from this paper's Theorem 1, as LMLRoadmaps EValues Layer 4.4 ask
 no `sorry`. Its library-shaped files are copied here from commit `9ae4f7b`, each crediting its
 source in its module docstring, with the module prefix changed. Novikov's separation theorem has
 since merged into LMLExplore (PR #911), so that file is not copied: `HyperplaneSelection.lean` uses
-LMLExplore's `MeasureTheory.exists_measurable_ge_of_analyticSet`. The other files are in open pull
-requests to LMLExplore (#901, #906, #910, #912), or still to be ported.
+LMLExplore's `MeasureTheory.exists_measurable_ge_of_analyticSet`. The other files are
+in that project's pull requests to LMLExplore, or still to be ported: `PAPER_ROADMAP.md` gives the
+state of each.
 
 | File in `ForLMLExplore/` | Contents | Results of [Cle26b] |
 |---|---|---|
@@ -68,11 +69,11 @@ the trace inner product.
 | `lem:dom` | Lemma 4, for every member of the conditional null | `lemma_4` | the paper's proof: grafting a finitely supported first step onto arbitrary continuation laws (the library's version is over finitely supported continuations) |
 | `lem:gem` | Lemma 5 | `lemma_5` | `exists_measurable_le_inner_real` |
 
-### Chapter `minimal.tex` (area B, needs area D)
+### Chapter `minimal.tex` (area B, with the new lemmas of `library.tex`)
 
 | Label | Result | Lean | Route |
 |---|---|---|---|
-| `lem:mcc` | Lemma 6 | `lemma_6` | the paper's proof: `D_λ` compact (`lem:bets-bounded`), `F` upper semicontinuous; the Borel maximum and maximizer come from Borel sets with compact sections (area D) |
+| `lem:mcc` | Lemma 6 | `lemma_6` | the paper's proof: `D_λ` compact (`lem:bets-bounded`), `F` upper semicontinuous; the Borel maximum and maximizer come from `lem:closed-selection`, in place of the Arsenin–Kunugui theorem |
 | `prop:mcc` | Proposition 2 | `proposition_2` | Proposition 1, Theorem 1, Lemma 6; `exists_isMinimalCompleteClass_iff` |
 | `cor:mcc` | Corollary 1 | `corollary_1` | exactness of the affine e-variables (`isExactEVar_affineEVar_singleton`), `isAdmissible_affineWealth_singleton`, Theorem 1 |
 
@@ -87,17 +88,27 @@ the trace inner product.
 
 ## Part II
 
-### Chapter `library.tex` (area D)
+### Chapter `library.tex` (area B)
 
-- `lem:compact-sections`: a Borel subset of `X × Y`, `X`, `Y` Polish, with compact sections has a
-  Borel projection and a Borel uniformization (Arsenin–Kunugui for compact sections, Kechris
-  Theorem 28.8, from Novikov's separation theorem, now LMLExplore's
-  `AnalyticSet.exists_measurableSet_superset_iInter_eq_empty`). Not in Mathlib, Tau Ceti or
-  LMLExplore. File `ForLMLExplore/MeasureTheory/Constructions/Polish/CompactSections.lean`.
+- `lem:closed-selection`: for `Z` a topological space with measurable open sets and `W` a σ-compact
+  Polish space, a closed `F ⊆ Z × W` has a Borel projection on `Z` and a Borel selection over it, from
+  Tau Ceti's Kuratowski–Ryll-Nardzewski theorem `TauCeti.exists_measurable_forall_mem`. File
+  `ForLMLExplore/MeasureTheory/Constructions/Polish/ClosedSelection.lean`. LMLExplore's open #913 has
+  the selection half.
 - `lem:bets-bounded`: bets in the direction of `aff Φ(D)` lie in a ball of radius `1/r`
   [Cle26b, proof of Lemma 6].
 
+Changed on 2026-12-12, at the tagging of `PAPER_ROADMAP.md`: the first outline planned the theorem
+on Borel sets with compact sections [Kec95, Theorem 28.8] here, as the paper uses the
+Arsenin–Kunugui theorem [Kec95, Theorem 18.18] in its proof of Lemma 6. The dominating bets are cut
+out by countably many linear inequalities whose right-hand sides are Borel in `λ`, so closed
+relations suffice (proof of `lem:mcc` in the blueprint).
+
+The general forms of Lemma 6 and Proposition 2 go to `ForLMLExplore/EValues/MeanNull/Maximal.lean`
+and `MinimalCompleteClass.lean` (R16 and R17 of `PAPER_ROADMAP.md`), and the files of `Cle2026b/`
+specialize them: LMLRoadmaps EValues 4.4 asks for them.
+
 ## Dependencies
 
-A uses only the copied library; C is independent; D is independent; B needs D. Three areas (A, C,
-D) can run at once, then B.
+A uses only the copied library; C is independent; B uses the copied library and its own lemmas of
+`library.tex`. The three areas (A, B, C) can run at once.
