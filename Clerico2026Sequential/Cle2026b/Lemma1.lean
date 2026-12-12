@@ -34,7 +34,7 @@ variable {𝓧 V : Type*} [MeasurableSpace 𝓧] [MeasurableSingletonClass 𝓧]
 
 /-- **The effective domain** [Cle26b, Lemma 1]. -/
 theorem lemma_1 (hΦ : Measurable Φ) (hS : Convex ℝ S) :
-    MeasurableSet (effectiveDomain Φ S) ∧ ∀ P ∈ meanNull Φ S, P (effectiveDomain Φ S)ᶜ = 0 := by
-  sorry
+    MeasurableSet (effectiveDomain Φ S) ∧ ∀ P ∈ meanNull Φ S, P (effectiveDomain Φ S)ᶜ = 0 :=
+  ⟨measurableSet_effectiveDomain hΦ hS, fun _ hP ↦ ae_iff.1 (ae_mem_effectiveDomain hΦ hS hP)⟩
 
 end Clerico2026Sequential

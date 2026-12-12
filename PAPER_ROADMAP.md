@@ -23,8 +23,8 @@ Paper: RemyDegenne/Clerico2026Sequential · LMLExplore 906e1d934ae0 · LMLRoadma
 | R15 | The sequential complete class for a conditional mean in a convex set, and maximality for an equality constraint | target | EValues 4.4 | proved | `ForLMLExplore/EValues/MeanNull/SequentialCompleteClass.lean` |
 | R16 | Maximal bets: they form a Borel set, and a Borel map sends each bet to a maximal bet that dominates it | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/Maximal.lean`, `ForLMLExplore/MeasureTheory/Constructions/Polish/ClosedSelection.lean` |
 | R17 | The minimal complete classes of e-variables and e-processes for a mean in a convex set | target | EValues 4.4 | todo | `ForLMLExplore/EValues/MeanNull/MinimalCompleteClass.lean` |
-| R18 | The one-step null, its complete class, the sequential complete class and the selection of linear functionals, as the paper states them | paper | | todo | `Cle2026b/Lemma1.lean`, `Cle2026b/Lemma2.lean`, `Cle2026b/Proposition1.lean`, `Cle2026b/Lemma3.lean`, `Cle2026b/Theorem1.lean`, `Cle2026b/Lemma5.lean` |
-| R19 | One-step domination over every member of the conditional null | paper | | todo | `Cle2026b/Lemma4.lean` |
+| R18 | The one-step null, its complete class, the sequential complete class and the selection of linear functionals, as the paper states them | paper | | proved | `Cle2026b/Lemma1.lean`, `Cle2026b/Lemma2.lean`, `Cle2026b/Proposition1.lean`, `Cle2026b/Lemma3.lean`, `Cle2026b/Theorem1.lean`, `Cle2026b/Lemma5.lean` |
+| R19 | One-step domination over every member of the conditional null | paper | | proved | `Cle2026b/Lemma4.lean` |
 | R20 | Maximal bets and minimal complete classes, as the paper states them | paper | | todo | `Cle2026b/Lemma6.lean`, `Cle2026b/Proposition2.lean`, `Cle2026b/Corollary1.lean` |
 | R21 | The four examples: bounded multivariate mean, median, zero mean under a covariance bound, axial concentration | paper | | todo | `Cle2026b/ExampleBoundedMean.lean`, `Cle2026b/ExampleMedian.lean`, `Cle2026b/ExampleCovariance.lean`, `Cle2026b/ExampleAxial.lean` |
 

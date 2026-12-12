@@ -33,7 +33,7 @@ variable {𝓧 V : Type*} [MeasurableSpace 𝓧] [MeasurableSingletonClass 𝓧]
 
 /-- **The one-step complete class** [Cle26b, Proposition 1]. -/
 theorem proposition_1 (hΦ : Measurable Φ) (hS : Convex ℝ S) {E : 𝓧 → ℝ≥0∞} (hE : Measurable E) :
-    IsEVar E (meanNull Φ S) ↔ ∃ l ∈ meanBets Φ S, ∀ x, E x ≤ affineEVar Φ S l x := by
-  sorry
+    IsEVar E (meanNull Φ S) ↔ ∃ l ∈ meanBets Φ S, ∀ x, E x ≤ affineEVar Φ S l x :=
+  isEVar_meanNull_iff hΦ hS hE
 
 end Clerico2026Sequential

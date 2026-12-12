@@ -13,6 +13,7 @@ Predictable affine products with Borel bets are e-processes for $\HP^\infty$
 \end{lemma}
 
 \begin{proof}
+\leanok
 The library's \texttt{isEProcess\_affineWealth}.
 \end{proof}
 
@@ -25,25 +26,80 @@ majorised by a predictable affine product with Borel bets \cite[Theorem 1]{Cle26
 \end{theorem}
 
 \begin{proof}
+\leanok
 \uses{lem:EePinfeproc}
 The library's \texttt{isEProcess\_condMeanNull\_iff} when $\HP \neq \emptyset$; otherwise $\XP$ is
 empty, the products are $\infty$ after time $0$, and both sides reduce to $E_0 \le 1$.
 \end{proof}
 
 \begin{lemma}
-\label{lem:dom}
-\lean{Clerico2026Sequential.lemma_4}
+\label{lem:prepend}
+\lean{Clerico2026Sequential.map_prepend_mem_continuationNull}
 \leanok
-If $\HP \ne \emptyset$ and $\XP = \cX$, every e-process is dominated at level $1$ by some
-$\lambda \in \LP$, for every member of $\HP^\infty$ and every bounded stopping time
-\cite[Lemma 4]{Cle26b}.
+Let $Q$ be a law on sequences under which every observation has a conditional distribution given the
+past in a one-step null $H$, and let $x \in \cX$. The law of $(x, X_1, X_2, \dots)$ under $Q$
+continues the history $x$ of length $1$ with conditional distributions in $H$
+\cite[proof of Lemma 4]{Cle26b}.
 \end{lemma}
 
 \begin{proof}
-\uses{prop:evar}
-\cite[proof of Lemma 4]{Cle26b}: the library proves the domination over finitely supported
-continuations (\texttt{exists\_mem\_meanBets\_le\_affineEVar}); for a general continuation law,
-graft it below a finitely supported first step charging $x$ (possible as $\XP = \cX$).
+\leanok
+The first observation is $x$ almost surely. The conditional distribution of the observation $j + 1$ is
+that of the observation $j$ under $Q$, at the sequence without its first term.
+\end{proof}
+
+\begin{lemma}
+\label{lem:graft-time}
+\lean{Clerico2026Sequential.exists_isStoppingTime_prepend}
+\leanok
+Let $t \subseteq \cX$ be finite and let $\tau_y$, $y \in t$, be bounded stopping times. There is a
+bounded stopping time $\sigma$ with $\sigma(y, \omega) = \tau_y(\omega) + 1$ for every $y \in t$ and
+every sequence $\omega$ \cite[proof of Lemma 4]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $\sigma = 1$ when the first observation is not in $t$. The event $\{\sigma \le i + 1\}$ is the
+union of $\{X_1 \notin t\}$ and of the events $\{X_1 = y\} \cap \{\tau_y(X_2, X_3, \dots) \le i\}$,
+$y \in t$, and $\{\sigma \le 0\}$ is empty.
+\end{proof}
+
+\begin{lemma}
+\label{lem:graft}
+\lean{Clerico2026Sequential.sum_smul_map_prepend_mem_condMeanNull}
+\leanok
+Let $P = \sum_{y \in t} p_y \delta_y \in \HP$ with $t$ finite, and $Q_y \in \HP^\infty$ for $y \in t$.
+The law $\sum_{y \in t} p_y\, (\delta_y \otimes Q_y)$, under which the first observation has law $P$
+and the next ones the law $Q_y$ after $y$, is in $\HP^\infty$ \cite[proof of Lemma 4]{Cle26b}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:prepend}
+By Lemma~\ref{lem:prepend}, $\delta_y \otimes Q_y$ continues the history $y$ with conditional
+distributions in $\HP$, and the library's \texttt{sum\_smul\_mem\_continuationNull} gives their
+mixture. Every $\Phi(X_k)$ is integrable under each $\delta_y \otimes Q_y$, hence under the mixture.
+\end{proof}
+
+\begin{lemma}
+\label{lem:dom}
+\lean{Clerico2026Sequential.lemma_4, Clerico2026Sequential.exists_mem_meanBets_lintegral_stoppedValue_prepend_le}
+\leanok
+If $\HP \ne \emptyset$ and $\XP = \cX$, every e-process is dominated at level $1$ by some
+$\lambda \in \LP$, for every member of $\HP^\infty$ and every bounded stopping time
+\cite[Lemma 4]{Cle26b}. The two assumptions are not needed: $e_\lambda = \infty$ off $\XP$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:graft-time, lem:graft}
+Let $g(x)$ be the supremum, over $Q \in \HP^\infty$ and the bounded stopping times $\tau$, of the mean
+under $Q$ of $s \mapsto E_{s + 1}(x, \cdot)$ stopped at $\tau$. By the library's
+\texttt{exists\_mem\_meanBets\_le\_affineEVar}, it suffices that $\sum_{y \in t} p_y g(y) \le 1$ for
+every finitely supported $\sum_{y \in t} p_y \delta_y \in \HP$. The sum of the suprema is the supremum,
+over the choices of a pair $(Q_y, \tau_y)$ for each $y \in t$, of the sums. Such a sum is the mean of
+$E_\sigma$ under the law of Lemma~\ref{lem:graft}, with $\sigma$ the stopping time of
+Lemma~\ref{lem:graft-time}, so it is at most $1$.
 \end{proof}
 
 \begin{lemma}
@@ -55,5 +111,6 @@ Borel selection of dominating linear functionals \cite[Lemma 5]{Cle26b}, which i
 \end{lemma}
 
 \begin{proof}
+\leanok
 The library's \texttt{exists\_measurable\_le\_inner\_real}.
 \end{proof}

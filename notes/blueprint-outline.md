@@ -66,7 +66,7 @@ the trace inner product.
 |---|---|---|---|
 | `lem:EePinfeproc` | Lemma 3 | `lemma_3` | `isEProcess_affineWealth` |
 | `thm:eprocess-maj` | Theorem 1, with `E 0 ≤ 1` | `theorem_1` | `isEProcess_condMeanNull_iff` when the null is nonempty; an empty null makes both sides say `E 0 ≤ 1` |
-| `lem:dom` | Lemma 4, for every member of the conditional null | `lemma_4` | the paper's proof: grafting a finitely supported first step onto arbitrary continuation laws (the library's version is over finitely supported continuations) |
+| `lem:dom` | Lemma 4, for every member of the conditional null | `lemma_4` | the paper's proof: grafting a finitely supported first step onto arbitrary continuation laws, `lem:prepend`, `lem:graft-time`, `lem:graft` (the library's version is over finitely supported continuations); the proof does not use the paper's two assumptions on the null |
 | `lem:gem` | Lemma 5 | `lemma_5` | `exists_measurable_le_inner_real` |
 
 ### Chapter `minimal.tex` (area B, with the new lemmas of `library.tex`)

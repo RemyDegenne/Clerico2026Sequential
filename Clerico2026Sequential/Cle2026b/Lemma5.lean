@@ -35,7 +35,7 @@ theorem lemma_5 {A B V : Type*} [TopologicalSpace A] [PolishSpace A] [Measurable
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
     [BorelSpace V] {f : A × B → ℝ} (hf : UpperSemiAnalytic f) {φ : B → V} (hφ : Measurable φ)
     {γ : A → V} (hfγ : ∀ a b, f (a, b) ≤ ⟪γ a, φ b⟫) :
-    ∃ Γ : A → V, Measurable Γ ∧ ∀ a b, f (a, b) ≤ ⟪Γ a, φ b⟫ := by
-  sorry
+    ∃ Γ : A → V, Measurable Γ ∧ ∀ a b, f (a, b) ≤ ⟪Γ a, φ b⟫ :=
+  exists_measurable_le_inner_real hf hφ hfγ
 
 end Clerico2026Sequential

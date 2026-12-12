@@ -33,7 +33,7 @@ variable {𝓧 V : Type*} [MeasurableSpace 𝓧] [MeasurableSingletonClass 𝓧]
 
 /-- **Affine e-variables are e-variables** [Cle26b, Lemma 2]. -/
 theorem lemma_2 (hΦ : Measurable Φ) (hS : Convex ℝ S) {l : V} (hl : l ∈ meanBets Φ S) :
-    IsEVar (affineEVar Φ S l) (meanNull Φ S) := by
-  sorry
+    IsEVar (affineEVar Φ S l) (meanNull Φ S) :=
+  isEVar_affineEVar hΦ hS hl
 
 end Clerico2026Sequential

@@ -40,6 +40,17 @@ theorem theorem_1 (hΦ : Measurable Φ) (hS : Convex ℝ S) {E : ℕ → (ℕ �
     (IsEProcess E Filtration.piLT (condMeanNull Φ S) ∧ ∀ ω, E 0 ω ≤ 1) ↔
       ∃ l : ℕ → (ℕ → 𝓧) → V, (∀ k, Measurable[Filtration.piLT k] (l k)) ∧
         (∀ k ω, l k ω ∈ meanBets Φ S) ∧ ∀ n ω, E n ω ≤ affineWealth Φ S l n ω := by
-  sorry
+  refine ⟨fun ⟨h, h0⟩ ↦ ?_, fun ⟨l, hl, hlm, hle⟩ ↦
+    ⟨(isEProcess_affineWealth hΦ hS hl hlm).mono hE fun n ω ↦ hle n ω,
+      fun ω ↦ (hle 0 ω).trans_eq affineWealth_zero⟩⟩
+  by_cases hne : (meanNull Φ S).Nonempty
+  · exact (isEProcess_condMeanNull_iff hΦ hS hne hE).1 h
+  -- with an empty null the effective domain is empty, and the wealth is `∞` after time `0`
+  have hD (x : 𝓧) : x ∉ effectiveDomain Φ S := fun ⟨μ, hμ, _⟩ ↦ hne ⟨μ, hμ⟩
+  refine ⟨fun _ _ ↦ 0, fun _ ↦ measurable_const, fun _ _ ↦ zero_mem_meanBets, fun n ω ↦ ?_⟩
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · exact (h0 ω).trans_eq affineWealth_zero.symm
+  · rw [affineWealth_of_notMem hn (hD _)]
+    exact le_top
 
 end Clerico2026Sequential

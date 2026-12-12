@@ -34,7 +34,7 @@ variable {𝓧 V : Type*} [MeasurableSpace 𝓧] [StandardBorelSpace 𝓧] [Norm
 /-- **Predictable affine products are e-processes** [Cle26b, Lemma 3]. -/
 theorem lemma_3 (hΦ : Measurable Φ) (hS : Convex ℝ S) {l : ℕ → (ℕ → 𝓧) → V}
     (hl : ∀ k, Measurable[Filtration.piLT k] (l k)) (hlm : ∀ k ω, l k ω ∈ meanBets Φ S) :
-    IsEProcess (affineWealth Φ S l) Filtration.piLT (condMeanNull Φ S) := by
-  sorry
+    IsEProcess (affineWealth Φ S l) Filtration.piLT (condMeanNull Φ S) :=
+  isEProcess_affineWealth hΦ hS hl hlm
 
 end Clerico2026Sequential
